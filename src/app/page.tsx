@@ -6,7 +6,7 @@ import { BetTable } from '@/app/tracking/components/bet-table';
 import { AddBetDialog } from '@/app/tracking/components/add-bet-dialog';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Sigma, Percent, Scale } from 'lucide-react';
+import { Sigma, Percent } from 'lucide-react';
 
 export default function DashboardPage() {
   const { bets, addBet, updateBetStatus, removeBet, isInitialized } = useTrackedBets();
@@ -22,10 +22,6 @@ export default function DashboardPage() {
     stats.won + stats.lost > 0
       ? (stats.won / (stats.won + stats.lost)) * 100
       : 0;
-      
-  const totalProfit = bets
-    .filter(b => b.status === 'won' || b.status === 'lost')
-    .reduce((acc, bet) => acc + (bet.profit ?? 0), 0);
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -36,7 +32,7 @@ export default function DashboardPage() {
         <AddBetDialog onAddBet={addBet} />
       </PageHeader>
       
-      <div className="mt-8 grid gap-4 md:grid-cols-3">
+      <div className="mt-8 grid gap-4 md:grid-cols-2">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Apuestas Totales</CardTitle>
@@ -55,20 +51,6 @@ export default function DashboardPage() {
           <CardContent>
             {isInitialized ? <div className="text-2xl font-bold">{winRate.toFixed(1)}%</div> : <Skeleton className="h-8 w-20" />}
             {isInitialized ? <p className="text-xs text-muted-foreground">{stats.won} ganadas / {stats.lost} perdidas</p> : <Skeleton className="h-4 w-28 mt-1" />}
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Ganancias / Pérdidas</CardTitle>
-            <Scale className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            {isInitialized ? 
-              <div className={`text-2xl font-bold ${totalProfit >= 0 ? 'text-green-600' : 'text-destructive'}`}>
-                {new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(totalProfit)}
-              </div>
-             : <Skeleton className="h-8 w-28" />}
-            {isInitialized ? <p className="text-xs text-muted-foreground">Resultado neto de todas las apuestas resueltas</p> : <Skeleton className="h-4 w-40 mt-1" />}
           </CardContent>
         </Card>
       </div>

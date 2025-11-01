@@ -65,7 +65,6 @@ export function BetTable({ bets, onUpdateStatus, onRemoveBet, isInitialized }: B
             <TableHead className="text-right">Cantidad</TableHead>
             <TableHead className="text-right">Cuota</TableHead>
             <TableHead className="text-center">Estado</TableHead>
-            <TableHead className="text-right">Ganancia/Pérdida</TableHead>
             <TableHead>Fecha</TableHead>
             <TableHead className="w-[50px]"><span className="sr-only">Acciones</span></TableHead>
           </TableRow>
@@ -97,13 +96,6 @@ export function BetTable({ bets, onUpdateStatus, onRemoveBet, isInitialized }: B
                     ))}
                   </DropdownMenuContent>
                 </DropdownMenu>
-              </TableCell>
-              <TableCell className={cn("text-right font-semibold", {
-                  'text-green-600': bet.profit && bet.profit > 0,
-                  'text-destructive': bet.profit && bet.profit < 0,
-                  'text-muted-foreground': bet.status === 'pending' || !bet.profit
-              })}>
-                {bet.status === 'pending' ? '-' : (bet.profit ? `${bet.profit > 0 ? '+' : ''}${bet.profit.toFixed(2)}` : 'N/A')}
               </TableCell>
               <TableCell>{format(new Date(bet.createdAt), 'd MMM, yyyy', { locale: es })}</TableCell>
               <TableCell>
