@@ -54,7 +54,7 @@ export type FindBettingOpportunitiesInput = z.infer<typeof FindBettingOpportunit
 const FindBettingOpportunitiesOutputSchema = z.object({
   opportunities: z.array(MatchOpportunitySchema).describe('Una lista de partidos que cumplen con los criterios de la apuesta.'),
 });
-export type FindBettingOpportunitiesOutput = z.infer<typeof FindBettingOpportunitiesOutputSchema>;
+export type FindBettingOpportunitiesOutput = z_infer<typeof FindBettingOpportunitiesOutputSchema>;
 
 export async function findBettingOpportunities(
   input: FindBettingOpportunitiesInput
@@ -69,12 +69,12 @@ const prompt = ai.definePrompt({
   tools: [getTodaysMatches],
   prompt: `Eres un analista experto en apuestas deportivas en español. Tu tarea es encontrar oportunidades de apuestas para un tipo de apuesta específico, considerando una cuota mínima si se proporciona.
 
-  1. Primero, utiliza la herramienta 'getTodaysMatches' para obtener la lista de partidos que se juegan exclusivamente hoy. No consideres partidos de días pasados ni futuros.
-  2. Para cada partido de hoy, analiza la probabilidad de que se cumpla el siguiente tipo de apuesta: '{{{betType}}}'. Basa tu análisis en datos históricos, estadísticas de equipos y cualquier información relevante que como experto conozcas (puedes simular este conocimiento para generar cuotas y probabilidades realistas).
-  3. Devuelve una lista de todos los partidos donde la probabilidad de que se cumpla la apuesta sea SUPERIOR AL 70% (mayor que 0.7).
-  4. {{#if minOdds}}Adicionalmente, de esa lista, filtra y devuelve solo los partidos cuya cuota para la apuesta '{{{betType}}}' sea IGUAL O SUPERIOR a {{{minOdds}}}.{{/if}}
-  5. Si no encuentras ningún partido que cumpla todos los criterios, devuelve una lista vacía en el campo 'opportunities'.
-  6. Asegúrate de incluir la liga, los equipos, el estado del partido, la probabilidad calculada y la cuota simulada para cada oportunidad.
+  1.  Primero, utiliza la herramienta 'getTodaysMatches' para obtener la lista de partidos que se juegan exclusivamente hoy. No consideres partidos de días pasados ni futuros.
+  2.  Para cada partido de hoy, analiza la probabilidad de que se cumpla el siguiente tipo de apuesta: '{{{betType}}}'. Basa tu análisis en un conocimiento profundo de datos históricos, estadísticas de equipos y noticias recientes, como si hubieras consultado fuentes expertas como SofaScore, 1Football y otros sitios de análisis estadístico. Simula este conocimiento para generar cuotas y probabilidades realistas.
+  3.  Devuelve una lista de todos los partidos donde la probabilidad de que se cumpla la apuesta sea SUPERIOR AL 70% (mayor que 0.7).
+  4.  {{#if minOdds}}Adicionalmente, de esa lista, filtra y devuelve solo los partidos cuya cuota para la apuesta '{{{betType}}}' sea IGUAL O SUPERIOR a {{{minOdds}}}.{{/if}}
+  5.  Si no encuentras ningún partido que cumpla todos los criterios, devuelve una lista vacía en el campo 'opportunities'.
+  6.  Asegúrate de incluir la liga, los equipos, el estado del partido, la probabilidad calculada y la cuota simulada para cada oportunidad.
 `,
 });
 

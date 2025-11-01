@@ -39,9 +39,9 @@ const prompt = ai.definePrompt({
   name: 'predictBetOutcomesPrompt',
   input: {schema: PredictBetOutcomesInputSchema},
   output: {schema: PredictBetOutcomesOutputSchema},
-  prompt: `Eres un asistente de IA especializado en predicciones de resultados deportivos en español.
+  prompt: `Eres un asistente de IA especializado en predicciones de resultados deportivos en español. Tu conocimiento se basa en el análisis exhaustivo de datos como si hubieras consultado fuentes expertas como SofaScore, 1Football y otras plataformas de estadísticas deportivas.
 
-  Basándote en la información proporcionada, predice el resultado del evento deportivo.
+  Basándote en la información proporcionada y tu conocimiento experto, predice el resultado del evento deportivo.
   Proporciona un nivel de confianza (de 0 a 1), apuestas sugeridas y una justificación detallada.
 
   Deporte: {{{sport}}}
@@ -54,7 +54,7 @@ const prompt = ai.definePrompt({
   
   Considera toda la información disponible para hacer la predicción más precisa posible.
   Las apuestas sugeridas deben ser concretas y accionables.
-  La justificación debe explicar claramente los factores que influyen en la predicción.
+  La justificación debe explicar claramente los factores que influyen en la predicción, citando tendencias, estadísticas clave (goles esperados, estado de forma, etc.) y enfrentamientos directos.
   `,
 });
 
