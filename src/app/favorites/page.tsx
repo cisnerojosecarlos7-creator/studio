@@ -11,7 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
-import { Dribbble, SoccerBall, PlusCircle, Trash2, Spline } from 'lucide-react';
+import { Dribbble, Goal, PlusCircle, Trash2, Spline } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 
 const favoriteFormSchema = z.object({
@@ -39,7 +39,7 @@ export default function FavoritesPage() {
 
   const SportIcon = ({ name }: { name: string }) => {
     const lowerName = name.toLowerCase();
-    if (lowerName.includes('fútbol')) return <SoccerBall className="h-4 w-4" />;
+    if (lowerName.includes('fútbol')) return <Goal className="h-4 w-4" />;
     if (lowerName.includes('baloncesto')) return <Dribbble className="h-4 w-4" />;
     if (lowerName.includes('fútbol americano')) return <Spline className="h-4 w-4" />;
     return null;
