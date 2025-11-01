@@ -21,7 +21,7 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { predictBetOutcomes, PredictBetOutcomesOutput } from '@/ai/flows/predict-bet-outcomes';
 import { useToast } from '@/hooks/use-toast';
-import { Bot, Lightbulb, Loader2 } from 'lucide-react';
+import { Bot, BrainCircuit, Lightbulb, Loader2 } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
 const predictionFormSchema = z.object({
