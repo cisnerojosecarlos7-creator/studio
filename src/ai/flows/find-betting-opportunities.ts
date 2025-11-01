@@ -73,7 +73,7 @@ const prompt = ai.definePrompt({
   2. Para cada partido de hoy, analiza la probabilidad de que se cumpla el siguiente tipo de apuesta: '{{{betType}}}'. Basa tu análisis en datos históricos, estadísticas de equipos y cualquier información relevante que como experto conozcas (puedes simular este conocimiento para generar cuotas y probabilidades realistas).
   3. Devuelve una lista de todos los partidos donde la probabilidad de que se cumpla la apuesta sea SUPERIOR AL 70% (mayor que 0.7).
   4. {{#if minOdds}}Adicionalmente, de esa lista, filtra y devuelve solo los partidos cuya cuota para la apuesta '{{{betType}}}' sea IGUAL O SUPERIOR a {{{minOdds}}}.{{/if}}
-  5. Si no encuentras ningún partido que cumpla todos los criterios, devuelve una lista vacía.
+  5. Si no encuentras ningún partido que cumpla todos los criterios, devuelve una lista vacía en el campo 'opportunities'.
   6. Asegúrate de incluir la liga, los equipos, el estado del partido, la probabilidad calculada y la cuota simulada para cada oportunidad.
 `,
 });
