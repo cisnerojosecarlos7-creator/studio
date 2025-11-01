@@ -18,14 +18,13 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { findBettingOpportunities, FindBettingOpportunitiesOutput } from '@/ai/flows/find-betting-opportunities';
-import { Bot, Loader2, Search, Sparkles, Trophy, Tv } from 'lucide-react';
+import { Bot, Loader2, Search, Sparkles, Trophy, Tv, DollarSign } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Progress } from '@/components/ui/progress';
-import { cn } from '@/lib/utils';
 
 const opportunityFormSchema = z.object({
   betType: z.string().min(3, { message: 'Por favor, describe un tipo de apuesta.' }),
+  minOdds: z.coerce.number().min(1, { message: 'La cuota mínima debe ser al menos 1.' }).optional().or(z.literal('')),
 });
 
 type OpportunityFormValues = z.infer<typeof opportunityFormSchema>;
@@ -39,6 +38,7 @@ export function OpportunityFinder() {
     resolver: zodResolver(opportunityFormSchema),
     defaultValues: {
       betType: 'Ambos equipos marcan',
+      minOdds: 1.4,
     },
   });
 
@@ -46,7 +46,10 @@ export function OpportunityFinder() {
     setIsLoading(true);
     setResult(null);
     try {
-      const opportunities = await findBettingOpportunities(data);
+      const opportunities = await findBettingOpportunities({
+        betType: data.betType,
+        minOdds: data.minOdds ? Number(data.minOdds) : undefined,
+      });
       setResult(opportunities);
     } catch (error) {
       console.error('La búsqueda de oportunidades falló:', error);
@@ -65,7 +68,7 @@ export function OpportunityFinder() {
       <Card>
         <CardHeader>
           <CardTitle>Buscar Oportunidad</CardTitle>
-          <CardDescription>Introduce un tipo de apuesta para que la IA busque partidos con alta probabilidad.</CardDescription>
+          <CardDescription>Introduce tus criterios para que la IA busque partidos con alta probabilidad.</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
@@ -84,6 +87,27 @@ export function OpportunityFinder() {
                     </FormControl>
                     <FormDescription>
                       La IA buscará partidos del día con &gt;70% de probabilidad para esta apuesta.
+                    </FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="minOdds"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Cuota Mínima (Opcional)</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="number"
+                        step="0.1"
+                        placeholder="p.ej., 1.4"
+                        {...field}
+                      />
+                    </FormControl>
+                     <FormDescription>
+                      Filtra por una cuota mínima para encontrar más valor.
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -132,14 +156,15 @@ export function OpportunityFinder() {
               result.opportunities.length > 0 ? (
                 <div className="space-y-4">
                   <p className="text-sm text-muted-foreground">
-                    Se encontraron {result.opportunities.length} {result.opportunities.length === 1 ? 'partido' : 'partidos'} con alta probabilidad para "{form.getValues('betType')}".
+                    Se encontraron {result.opportunities.length} {result.opportunities.length === 1 ? 'partido' : 'partidos'} con alta probabilidad para "{form.getValues('betType')}"
+                    {form.getValues('minOdds') && ` y cuota >= ${form.getValues('minOdds')}`}.
                   </p>
                   <div className="rounded-md border">
                     <Table>
                       <TableHeader>
                         <TableRow>
                           <TableHead>Partido</TableHead>
-                          <TableHead className="text-center">Estado</TableHead>
+                          <TableHead className="text-center">Cuota</TableHead>
                           <TableHead className="text-right">Probabilidad</TableHead>
                         </TableRow>
                       </TableHeader>
@@ -148,12 +173,15 @@ export function OpportunityFinder() {
                           <TableRow key={index}>
                             <TableCell>
                               <div className="font-medium">{op.teams}</div>
-                              <div className="text-xs text-muted-foreground">{op.league}</div>
-                            </TableCell>
-                            <TableCell className="text-center">
-                              <Badge variant={op.status === 'live' ? 'destructive' : 'secondary'}>
+                              <div className="text-xs text-muted-foreground flex items-center gap-2">
+                               <span>{op.league}</span>
+                               <Badge variant={op.status === 'live' ? 'destructive' : 'secondary'} className="text-[10px] px-1.5 py-0">
                                 {op.status === 'live' ? 'En Vivo' : 'Prepartido'}
-                              </Badge>
+                               </Badge>
+                              </div>
+                            </TableCell>
+                            <TableCell className="text-center font-mono font-semibold">
+                              {op.odds.toFixed(2)}
                             </TableCell>
                             <TableCell className="text-right">
                               <div className="font-bold text-primary">
@@ -172,7 +200,7 @@ export function OpportunityFinder() {
                     <Trophy className="h-8 w-8 text-muted-foreground" />
                   </div>
                   <p className="font-semibold">No se encontraron oportunidades claras</p>
-                  <p className="text-sm text-muted-foreground">La IA no encontró partidos con más del 70% de probabilidad para esta apuesta. Intenta con otro tipo de apuesta.</p>
+                  <p className="text-sm text-muted-foreground">La IA no encontró partidos que cumplan tus criterios. Intenta con otra apuesta o ajusta la cuota mínima.</p>
                 </div>
               )
             )}
