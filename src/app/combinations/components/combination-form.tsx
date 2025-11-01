@@ -20,13 +20,13 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { generateBetCombinations, GenerateBetCombinationsOutput } from '@/ai/flows/generate-bet-combinations';
-import { Bot, DollarSign, Loader2, Shield } from 'lucide-react';
+import { Bot, Combine, DollarSign, Loader2, Shield } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 
 const combinationFormSchema = z.object({
-  sportsEvents: z.string().min(10, { message: 'Please describe at least one sports event.' }),
-  betAmount: z.coerce.number().positive({ message: 'Bet amount must be positive.' }),
+  sportsEvents: z.string().min(10, { message: 'Por favor, describe al menos un evento deportivo.' }),
+  betAmount: z.coerce.number().positive({ message: 'El importe de la apuesta debe ser positivo.' }),
   riskLevel: z.enum(['low', 'medium', 'high']),
 });
 
@@ -53,11 +53,11 @@ export function CombinationForm() {
       const combination = await generateBetCombinations(data);
       setResult(combination);
     } catch (error) {
-      console.error('Combination generation failed:', error);
+      console.error('La generación de combinaciones falló:', error);
       toast({
         variant: 'destructive',
-        title: 'Generation Error',
-        description: 'Failed to generate combinations. Please try again.',
+        title: 'Error de Generación',
+        description: 'No se pudieron generar las combinaciones. Por favor, inténtalo de nuevo.',
       });
     } finally {
       setIsLoading(false);
@@ -68,8 +68,8 @@ export function CombinationForm() {
     <div className="grid gap-12 md:grid-cols-2">
       <Card>
         <CardHeader>
-          <CardTitle>Bet Parameters</CardTitle>
-          <CardDescription>Provide events and define your betting strategy.</CardDescription>
+          <CardTitle>Parámetros de Apuesta</CardTitle>
+          <CardDescription>Proporciona eventos y define tu estrategia de apuestas.</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
@@ -79,16 +79,17 @@ export function CombinationForm() {
                 name="sportsEvents"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Sports Events</FormLabel>
+                    <FormLabel>Eventos Deportivos</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="e.g., Man City vs Arsenal, odds 1.8 for Man City win.&#10;Lakers vs Celtics, Over 220.5 points at 1.9 odds."
+                        placeholder="p.ej., Man City vs Arsenal, cuota 1.8 para la victoria del Man City.
+Lakers vs Celtics, Más de 220.5 puntos a cuota 1.9."
                         rows={6}
                         {...field}
                       />
                     </FormControl>
                     <FormDescription>
-                      List the events you're interested in, including teams, odds, and outcomes.
+                      Enumera los eventos que te interesan, incluyendo equipos, cuotas y resultados.
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -101,7 +102,7 @@ export function CombinationForm() {
                   name="betAmount"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Total Bet Amount</FormLabel>
+                      <FormLabel>Importe Total de la Apuesta</FormLabel>
                       <FormControl>
                         <Input type="number" placeholder="100" {...field} />
                       </FormControl>
@@ -114,17 +115,17 @@ export function CombinationForm() {
                   name="riskLevel"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Risk Level</FormLabel>
+                      <FormLabel>Nivel de Riesgo</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select a risk level" />
+                            <SelectValue placeholder="Selecciona un nivel de riesgo" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="low">Low</SelectItem>
-                          <SelectItem value="medium">Medium</SelectItem>
-                          <SelectItem value="high">High</SelectItem>
+                          <SelectItem value="low">Bajo</SelectItem>
+                          <SelectItem value="medium">Medio</SelectItem>
+                          <SelectItem value="high">Alto</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -137,10 +138,10 @@ export function CombinationForm() {
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Generating...
+                    Generando...
                   </>
                 ) : (
-                  'Generate Combinations'
+                  'Generar Combinaciones'
                 )}
               </Button>
             </form>
@@ -156,8 +157,8 @@ export function CombinationForm() {
                 <Bot className="h-6 w-6 text-primary" />
               </div>
               <div>
-                <CardTitle>AI Generated Bets</CardTitle>
-                <CardDescription>Optimized bet combinations will appear here.</CardDescription>
+                <CardTitle>Apuestas Generadas por IA</CardTitle>
+                <CardDescription>Las combinaciones de apuestas optimizadas aparecerán aquí.</CardDescription>
               </div>
             </div>
           </CardHeader>
@@ -165,14 +166,14 @@ export function CombinationForm() {
             {isLoading && (
               <div className="flex flex-col items-center justify-center space-y-4 p-8 text-center">
                 <Loader2 className="h-12 w-12 animate-spin text-primary" />
-                <p className="font-semibold">Finding the best combos...</p>
-                <p className="text-sm text-muted-foreground">Our AI is crunching the numbers for you.</p>
+                <p className="font-semibold">Buscando las mejores combinaciones...</p>
+                <p className="text-sm text-muted-foreground">Nuestra IA está procesando los números por ti.</p>
               </div>
             )}
             {result && !isLoading && (
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-lg font-semibold mb-2">Optimized Combinations</h3>
+                  <h3 className="text-lg font-semibold mb-2">Combinaciones Optimizadas</h3>
                   <div className="text-sm text-muted-foreground bg-muted/50 p-4 rounded-md border whitespace-pre-wrap font-mono">
                     {result.combinations}
                   </div>
@@ -186,8 +187,8 @@ export function CombinationForm() {
                         <DollarSign className="h-5 w-5 text-green-600" />
                     </div>
                     <div>
-                        <h4 className="font-semibold">Expected Return</h4>
-                        <p className="text-xl font-bold text-green-600">{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(result.expectedReturn)}</p>
+                        <h4 className="font-semibold">Retorno Esperado</h4>
+                        <p className="text-xl font-bold text-green-600">{new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(result.expectedReturn)}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
@@ -195,7 +196,7 @@ export function CombinationForm() {
                         <Shield className="h-5 w-5 text-yellow-600" />
                     </div>
                     <div>
-                        <h4 className="font-semibold">Risk Assessment</h4>
+                        <h4 className="font-semibold">Evaluación de Riesgo</h4>
                         <p className="text-sm text-muted-foreground">{result.riskAssessment}</p>
                     </div>
                   </div>
@@ -207,8 +208,8 @@ export function CombinationForm() {
                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted">
                     <Combine className="h-8 w-8 text-muted-foreground" />
                 </div>
-                <p className="font-semibold">Awaiting Bet Parameters</p>
-                <p className="text-sm text-muted-foreground">Fill out the form to get your AI-generated bets.</p>
+                <p className="font-semibold">Esperando Parámetros de Apuesta</p>
+                <p className="text-sm text-muted-foreground">Rellena el formulario para obtener tus apuestas generadas por IA.</p>
               </div>
             )}
           </CardContent>

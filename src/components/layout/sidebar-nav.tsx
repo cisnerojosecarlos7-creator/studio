@@ -24,27 +24,27 @@ import { Logo } from '@/components/logo';
 const links = [
   {
     href: '/',
-    label: 'Dashboard',
+    label: 'Panel',
     icon: LayoutDashboard,
   },
   {
     href: '/predictions',
-    label: 'AI Predictions',
+    label: 'Predicciones IA',
     icon: BrainCircuit,
   },
   {
     href: '/combinations',
-    label: 'Combinations',
+    label: 'Combinaciones',
     icon: Combine,
   },
   {
     href: '/tracking',
-    label: 'Bet Tracking',
+    label: 'Seguimiento',
     icon: ListChecks,
   },
   {
     href: '/favorites',
-    label: 'Favorites',
+    label: 'Favoritos',
     icon: Star,
   },
 ];
@@ -62,7 +62,7 @@ export function SidebarNav() {
               BetWise AI
             </h2>
             <p className="text-xs text-sidebar-foreground/70">
-              Smart Betting
+              Apuestas Inteligentes
             </p>
           </div>
           <div className="flex-1" />
@@ -92,9 +92,9 @@ export function SidebarNav() {
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
-             <SidebarMenuButton className="justify-start" tooltip="Account">
+             <SidebarMenuButton className="justify-start" tooltip="Cuenta">
                 <User />
-                <span>Account</span>
+                <span>Cuenta</span>
               </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

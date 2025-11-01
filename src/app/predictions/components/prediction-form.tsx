@@ -25,10 +25,10 @@ import { Bot, BrainCircuit, Lightbulb, Loader2 } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
 const predictionFormSchema = z.object({
-  sport: z.string().min(2, { message: 'Sport must be at least 2 characters.' }),
-  league: z.string().min(2, { message: 'League must be at least 2 characters.' }),
-  team1: z.string().min(2, { message: 'Team 1 name is required.' }),
-  team2: z.string().min(2, { message: 'Team 2 name is required.' }),
+  sport: z.string().min(2, { message: 'El deporte debe tener al menos 2 caracteres.' }),
+  league: z.string().min(2, { message: 'La liga debe tener al menos 2 caracteres.' }),
+  team1: z.string().min(2, { message: 'Se requiere el nombre del equipo 1.' }),
+  team2: z.string().min(2, { message: 'Se requiere el nombre del equipo 2.' }),
   historicalData: z.string().optional(),
   teamStatistics: z.string().optional(),
   realTimeInformation: z.string().optional(),
@@ -61,11 +61,11 @@ export function PredictionForm() {
       const prediction = await predictBetOutcomes(data);
       setResult(prediction);
     } catch (error) {
-      console.error('Prediction failed:', error);
+      console.error('La predicción falló:', error);
       toast({
         variant: 'destructive',
-        title: 'Prediction Error',
-        description: 'Failed to generate prediction. Please try again.',
+        title: 'Error de Predicción',
+        description: 'No se pudo generar la predicción. Por favor, inténtalo de nuevo.',
       });
     } finally {
       setIsLoading(false);
@@ -76,8 +76,8 @@ export function PredictionForm() {
     <div className="grid gap-12 md:grid-cols-2">
       <Card>
         <CardHeader>
-          <CardTitle>Match Details</CardTitle>
-          <CardDescription>Enter the information for the match you want to predict.</CardDescription>
+          <CardTitle>Detalles del Partido</CardTitle>
+          <CardDescription>Introduce la información del partido que quieres predecir.</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
@@ -88,9 +88,9 @@ export function PredictionForm() {
                   name="sport"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Sport</FormLabel>
+                      <FormLabel>Deporte</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g., Soccer" {...field} />
+                        <Input placeholder="p.ej., Fútbol" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -101,9 +101,9 @@ export function PredictionForm() {
                   name="league"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>League</FormLabel>
+                      <FormLabel>Liga</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g., Premier League" {...field} />
+                        <Input placeholder="p.ej., La Liga" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -116,9 +116,9 @@ export function PredictionForm() {
                   name="team1"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Team 1 (Home)</FormLabel>
+                      <FormLabel>Equipo 1 (Local)</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g., Manchester United" {...field} />
+                        <Input placeholder="p.ej., Real Madrid" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -129,9 +129,9 @@ export function PredictionForm() {
                   name="team2"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Team 2 (Away)</FormLabel>
+                      <FormLabel>Equipo 2 (Visitante)</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g., Liverpool" {...field} />
+                        <Input placeholder="p.ej., FC Barcelona" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -143,11 +143,11 @@ export function PredictionForm() {
                 name="historicalData"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Historical Data (Optional)</FormLabel>
+                    <FormLabel>Datos Históricos (Opcional)</FormLabel>
                     <FormControl>
-                      <Textarea placeholder="e.g., Last 5 match results..." {...field} />
+                      <Textarea placeholder="p.ej., Resultados de los últimos 5 partidos..." {...field} />
                     </FormControl>
-                    <FormDescription>Any relevant past performance data.</FormDescription>
+                    <FormDescription>Cualquier dato relevante de rendimiento pasado.</FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -156,10 +156,10 @@ export function PredictionForm() {
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Analyzing...
+                    Analizando...
                   </>
                 ) : (
-                  'Predict Outcome'
+                  'Predecir Resultado'
                 )}
               </Button>
             </form>
@@ -175,8 +175,8 @@ export function PredictionForm() {
                 <Bot className="h-6 w-6 text-primary" />
               </div>
               <div>
-                <CardTitle>AI Prediction</CardTitle>
-                <CardDescription>Results will appear here after analysis.</CardDescription>
+                <CardTitle>Predicción de IA</CardTitle>
+                <CardDescription>Los resultados aparecerán aquí después del análisis.</CardDescription>
               </div>
             </div>
           </CardHeader>
@@ -184,19 +184,19 @@ export function PredictionForm() {
             {isLoading && (
               <div className="flex flex-col items-center justify-center space-y-4 p-8 text-center">
                 <Loader2 className="h-12 w-12 animate-spin text-primary" />
-                <p className="font-semibold">AI is thinking...</p>
-                <p className="text-sm text-muted-foreground">This may take a moment. Please wait.</p>
+                <p className="font-semibold">La IA está pensando...</p>
+                <p className="text-sm text-muted-foreground">Esto puede tardar un momento. Por favor espera.</p>
               </div>
             )}
             {result && !isLoading && (
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-lg font-semibold">Predicted Outcome</h3>
+                  <h3 className="text-lg font-semibold">Resultado Previsto</h3>
                   <Badge variant="default" className="mt-1 text-base">{result.predictedOutcome}</Badge>
                 </div>
                 
                 <div>
-                    <h3 className="text-lg font-semibold mb-2">Confidence Level</h3>
+                    <h3 className="text-lg font-semibold mb-2">Nivel de Confianza</h3>
                     <div className="flex items-center gap-4">
                         <Progress value={result.confidenceLevel * 100} className="w-full" />
                         <span className="font-bold text-primary">{`${(result.confidenceLevel * 100).toFixed(0)}%`}</span>
@@ -206,7 +206,7 @@ export function PredictionForm() {
                 <Separator />
                 
                 <div>
-                    <h3 className="text-lg font-semibold">Suggested Bets</h3>
+                    <h3 className="text-lg font-semibold">Apuestas Sugeridas</h3>
                     <div className="flex flex-wrap gap-2 mt-2">
                         {result.suggestedBets.map((bet, index) => (
                             <Badge key={index} variant="secondary" className="text-sm">{bet}</Badge>
@@ -219,7 +219,7 @@ export function PredictionForm() {
                 <div>
                     <h3 className="text-lg font-semibold mb-2 flex items-center gap-2">
                         <Lightbulb className="h-5 w-5 text-yellow-500" />
-                        Rationale
+                        Justificación
                     </h3>
                     <p className="text-sm text-muted-foreground bg-muted/50 p-4 rounded-md border">{result.rationale}</p>
                 </div>
@@ -230,8 +230,8 @@ export function PredictionForm() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted">
                     <BrainCircuit className="h-8 w-8 text-muted-foreground" />
                 </div>
-                <p className="font-semibold">Awaiting Match Data</p>
-                <p className="text-sm text-muted-foreground">Fill out the form to get your AI prediction.</p>
+                <p className="font-semibold">Esperando Datos del Partido</p>
+                <p className="text-sm text-muted-foreground">Rellena el formulario para obtener tu predicción de IA.</p>
               </div>
             )}
           </CardContent>

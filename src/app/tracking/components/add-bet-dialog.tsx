@@ -35,9 +35,9 @@ import type { Bet, BetStatus } from '@/lib/types';
 import { PlusCircle } from 'lucide-react';
 
 const betFormSchema = z.object({
-  description: z.string().min(3, { message: 'Description must be at least 3 characters.' }),
-  stake: z.coerce.number().positive({ message: 'Stake must be a positive number.' }),
-  odds: z.coerce.number().min(1, { message: 'Odds must be at least 1.00.' }),
+  description: z.string().min(3, { message: 'La descripción debe tener al menos 3 caracteres.' }),
+  stake: z.coerce.number().positive({ message: 'La cantidad debe ser un número positivo.' }),
+  odds: z.coerce.number().min(1, { message: 'La cuota debe ser de al menos 1.00.' }),
   status: z.enum(['pending', 'won', 'lost']),
 });
 
@@ -71,13 +71,13 @@ export function AddBetDialog({ onAddBet }: AddBetDialogProps) {
       <DialogTrigger asChild>
         <Button>
           <PlusCircle className="mr-2 h-4 w-4" />
-          Add Bet
+          Añadir Apuesta
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle>Add New Bet</DialogTitle>
-          <DialogDescription>Manually add a bet to your tracking history.</DialogDescription>
+          <DialogTitle>Añadir Nueva Apuesta</DialogTitle>
+          <DialogDescription>Añade manualmente una apuesta a tu historial de seguimiento.</DialogDescription>
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-4">
@@ -86,9 +86,9 @@ export function AddBetDialog({ onAddBet }: AddBetDialogProps) {
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Description</FormLabel>
+                  <FormLabel>Descripción</FormLabel>
                   <FormControl>
-                    <Input placeholder="e.g., Man City to win" {...field} />
+                    <Input placeholder="p.ej., Man City gana" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -100,7 +100,7 @@ export function AddBetDialog({ onAddBet }: AddBetDialogProps) {
                 name="stake"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Stake ($)</FormLabel>
+                    <FormLabel>Cantidad (€)</FormLabel>
                     <FormControl>
                       <Input type="number" step="0.01" {...field} />
                     </FormControl>
@@ -113,7 +113,7 @@ export function AddBetDialog({ onAddBet }: AddBetDialogProps) {
                 name="odds"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Odds</FormLabel>
+                    <FormLabel>Cuota</FormLabel>
                     <FormControl>
                       <Input type="number" step="0.01" {...field} />
                     </FormControl>
@@ -127,19 +127,17 @@ export function AddBetDialog({ onAddBet }: AddBetDialogProps) {
               name="status"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Status</FormLabel>
+                  <FormLabel>Estado</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select status" />
+                        <SelectValue placeholder="Seleccionar estado" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {(['pending', 'won', 'lost'] as BetStatus[]).map((status) => (
-                        <SelectItem key={status} value={status} className="capitalize">
-                          {status}
-                        </SelectItem>
-                      ))}
+                      <SelectItem value="pending">Pendiente</SelectItem>
+                      <SelectItem value="won">Ganada</SelectItem>
+                      <SelectItem value="lost">Perdida</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage />
@@ -147,7 +145,7 @@ export function AddBetDialog({ onAddBet }: AddBetDialogProps) {
               )}
             />
             <DialogFooter>
-              <Button type="submit">Add Bet</Button>
+              <Button type="submit">Añadir Apuesta</Button>
             </DialogFooter>
           </form>
         </Form>

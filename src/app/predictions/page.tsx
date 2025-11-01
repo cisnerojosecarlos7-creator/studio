@@ -5,8 +5,8 @@ export default function PredictionsPage() {
   return (
     <div className="container mx-auto px-4 py-8">
       <PageHeader
-        title="AI Predictions"
-        description="Predict match outcomes using our advanced AI model."
+        title="Predicciones de IA"
+        description="Predice los resultados de los partidos con nuestro avanzado modelo de IA."
       />
       <div className="mt-8">
         <PredictionForm />

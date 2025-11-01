@@ -15,21 +15,21 @@ const GenerateBetCombinationsInputSchema = z.object({
   sportsEvents: z
     .string()
     .describe(
-      'List of sports events with associated details such as teams, odds, and predicted outcomes.'
+      'Lista de eventos deportivos con detalles asociados como equipos, cuotas y resultados previstos.'
     ),
-  betAmount: z.number().describe('The total amount to be wagered on the bet combinations.'),
+  betAmount: z.number().describe('La cantidad total a apostar en las combinaciones de apuestas.'),
   riskLevel: z
     .enum(['low', 'medium', 'high'])
-    .describe('The desired risk level for the bet combinations.'),
+    .describe('El nivel de riesgo deseado para las combinaciones de apuestas (bajo, medio, alto).'),
 });
 export type GenerateBetCombinationsInput = z.infer<typeof GenerateBetCombinationsInputSchema>;
 
 const GenerateBetCombinationsOutputSchema = z.object({
   combinations: z
     .string()
-    .describe('A list of optimized bet combinations based on the input sports events.'),
-  expectedReturn: z.number().describe('The expected return for the generated bet combinations.'),
-  riskAssessment: z.string().describe('An assessment of the risk associated with the bet combinations.'),
+    .describe('Una lista de combinaciones de apuestas optimizadas basadas en los eventos deportivos de entrada.'),
+  expectedReturn: z.number().describe('El retorno esperado para las combinaciones de apuestas generadas.'),
+  riskAssessment: z.string().describe('Una evaluación del riesgo asociado con las combinaciones de apuestas.'),
 });
 export type GenerateBetCombinationsOutput = z.infer<typeof GenerateBetCombinationsOutputSchema>;
 
@@ -43,18 +43,18 @@ const prompt = ai.definePrompt({
   name: 'generateBetCombinationsPrompt',
   input: {schema: GenerateBetCombinationsInputSchema},
   output: {schema: GenerateBetCombinationsOutputSchema},
-  prompt: `You are an AI expert in sports betting, skilled at generating optimized bet combinations.
+  prompt: `Eres un experto en IA en apuestas deportivas en español, hábil en la generación de combinaciones de apuestas optimizadas.
 
-  Based on the provided sports events, bet amount, and desired risk level, generate a list of bet combinations that minimize risk and maximize potential returns.
+  Basándote en los eventos deportivos proporcionados, la cantidad de la apuesta y el nivel de riesgo deseado, genera una lista de combinaciones de apuestas que minimicen el riesgo y maximicen los posibles retornos.
 
-  Consider factors such as odds, predicted outcomes, and correlations between events.
+  Considera factores como las cuotas, los resultados previstos y las correlaciones entre eventos.
 
-  Sports Events: {{{sportsEvents}}}
-  Bet Amount: {{{betAmount}}}
-  Risk Level: {{{riskLevel}}}
+  Eventos Deportivos: {{{sportsEvents}}}
+  Cantidad de Apuesta: {{{betAmount}}}
+  Nivel de Riesgo: {{{riskLevel}}}
 
-  Return a JSON object containing the bet combinations, expected return, and a risk assessment.
-  Ensure that the bet combinations align with the specified risk level.
+  Devuelve un objeto JSON que contenga las combinaciones de apuestas, el retorno esperado y una evaluación de riesgos.
+  Asegúrate de que las combinaciones de apuestas se alineen con el nivel de riesgo especificado.
 `,
 });
 

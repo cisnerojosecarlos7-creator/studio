@@ -15,7 +15,7 @@ import { Basketball, Football, Futbol, PlusCircle, Trash2 } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 
 const favoriteFormSchema = z.object({
-  name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
+  name: z.string().min(2, { message: 'El nombre debe tener al menos 2 caracteres.' }),
   type: z.enum(['sport', 'league']),
 });
 
@@ -39,9 +39,9 @@ export default function FavoritesPage() {
 
   const SportIcon = ({ name }: { name: string }) => {
     const lowerName = name.toLowerCase();
-    if (lowerName.includes('soccer') || lowerName.includes('football')) return <Futbol className="h-4 w-4" />;
-    if (lowerName.includes('basketball')) return <Basketball className="h-4 w-4" />;
-    if (lowerName.includes('american football')) return <Football className="h-4 w-4" />;
+    if (lowerName.includes('fútbol')) return <Futbol className="h-4 w-4" />;
+    if (lowerName.includes('baloncesto')) return <Basketball className="h-4 w-4" />;
+    if (lowerName.includes('fútbol americano')) return <Football className="h-4 w-4" />;
     return null;
   };
 
@@ -75,7 +75,7 @@ export default function FavoritesPage() {
             ))}
           </div>
         ) : (
-          <p className="text-sm text-muted-foreground">No favorites added yet.</p>
+          <p className="text-sm text-muted-foreground">Aún no has añadido favoritos.</p>
         )}
       </CardContent>
     </Card>
@@ -84,15 +84,15 @@ export default function FavoritesPage() {
   return (
     <div className="container mx-auto px-4 py-8">
       <PageHeader
-        title="Favorites"
-        description="Manage your favorite sports and leagues for quick access."
+        title="Favoritos"
+        description="Gestiona tus deportes y ligas favoritas para un acceso rápido."
       />
 
       <div className="mt-8 grid gap-12 md:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Add New Favorite</CardTitle>
-            <CardDescription>Add a sport or league to your favorites list.</CardDescription>
+            <CardTitle>Añadir Nuevo Favorito</CardTitle>
+            <CardDescription>Añade un deporte o liga a tu lista de favoritos.</CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...form}>
@@ -102,9 +102,9 @@ export default function FavoritesPage() {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Name</FormLabel>
+                      <FormLabel>Nombre</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g., Premier League" {...field} />
+                        <Input placeholder="p.ej., La Liga" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -115,16 +115,16 @@ export default function FavoritesPage() {
                   name="type"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Type</FormLabel>
+                      <FormLabel>Tipo</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select a type" />
+                            <SelectValue placeholder="Selecciona un tipo" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="sport">Sport</SelectItem>
-                          <SelectItem value="league">League</SelectItem>
+                          <SelectItem value="sport">Deporte</SelectItem>
+                          <SelectItem value="league">Liga</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -133,7 +133,7 @@ export default function FavoritesPage() {
                 />
                 <Button type="submit" className="w-full">
                   <PlusCircle className="mr-2 h-4 w-4" />
-                  Add to Favorites
+                  Añadir a Favoritos
                 </Button>
               </form>
             </Form>
@@ -141,8 +141,8 @@ export default function FavoritesPage() {
         </Card>
 
         <div className="space-y-8">
-          <FavoriteList title="Favorite Sports" items={favoriteSports} />
-          <FavoriteList title="Favorite Leagues" items={favoriteLeagues} />
+          <FavoriteList title="Deportes Favoritos" items={favoriteSports} />
+          <FavoriteList title="Ligas Favoritas" items={favoriteLeagues} />
         </div>
       </div>
     </div>

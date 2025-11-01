@@ -30,8 +30,8 @@ export default function TrackingPage() {
   return (
     <div className="container mx-auto px-4 py-8">
       <PageHeader
-        title="Bet Tracking"
-        description="Monitor your betting performance and profitability."
+        title="Seguimiento de Apuestas"
+        description="Supervisa el rendimiento y la rentabilidad de tus apuestas."
       >
         <AddBetDialog onAddBet={addBet} />
       </PageHeader>
@@ -39,36 +39,36 @@ export default function TrackingPage() {
       <div className="mt-8 grid gap-4 md:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Bets</CardTitle>
+            <CardTitle className="text-sm font-medium">Apuestas Totales</CardTitle>
             <Sigma className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             {isInitialized ? <div className="text-2xl font-bold">{stats.totalBets}</div> : <Skeleton className="h-8 w-16" />}
-            {isInitialized ? <p className="text-xs text-muted-foreground">{stats.pending} pending bets</p> : <Skeleton className="h-4 w-24 mt-1" />}
+            {isInitialized ? <p className="text-xs text-muted-foreground">{stats.pending} apuestas pendientes</p> : <Skeleton className="h-4 w-24 mt-1" />}
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Win Rate</CardTitle>
+            <CardTitle className="text-sm font-medium">Tasa de Victorias</CardTitle>
             <Percent className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             {isInitialized ? <div className="text-2xl font-bold">{winRate.toFixed(1)}%</div> : <Skeleton className="h-8 w-20" />}
-            {isInitialized ? <p className="text-xs text-muted-foreground">{stats.won} won / {stats.lost} lost</p> : <Skeleton className="h-4 w-28 mt-1" />}
+            {isInitialized ? <p className="text-xs text-muted-foreground">{stats.won} ganadas / {stats.lost} perdidas</p> : <Skeleton className="h-4 w-28 mt-1" />}
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Profit / Loss</CardTitle>
+            <CardTitle className="text-sm font-medium">Ganancias / Pérdidas</CardTitle>
             <Scale className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             {isInitialized ? 
               <div className={`text-2xl font-bold ${totalProfit >= 0 ? 'text-green-600' : 'text-destructive'}`}>
-                {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(totalProfit)}
+                {new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(totalProfit)}
               </div>
              : <Skeleton className="h-8 w-28" />}
-            {isInitialized ? <p className="text-xs text-muted-foreground">Net result of all settled bets</p> : <Skeleton className="h-4 w-40 mt-1" />}
+            {isInitialized ? <p className="text-xs text-muted-foreground">Resultado neto de todas las apuestas resueltas</p> : <Skeleton className="h-4 w-40 mt-1" />}
           </CardContent>
         </Card>
       </div>
@@ -76,8 +76,8 @@ export default function TrackingPage() {
       <div className="mt-8">
         <Card>
           <CardHeader>
-            <CardTitle>Bet History</CardTitle>
-            <CardDescription>A complete log of all your tracked bets.</CardDescription>
+            <CardTitle>Historial de Apuestas</CardTitle>
+            <CardDescription>Un registro completo de todas tus apuestas seguidas.</CardDescription>
           </CardHeader>
           <CardContent>
             <BetTable

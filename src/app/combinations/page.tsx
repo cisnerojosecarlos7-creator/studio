@@ -5,8 +5,8 @@ export default function CombinationsPage() {
   return (
     <div className="container mx-auto px-4 py-8">
       <PageHeader
-        title="Bet Combination Generator"
-        description="Generate smart bet combinations to maximize your potential returns."
+        title="Generador de Combinaciones de Apuestas"
+        description="Genera combinaciones de apuestas inteligentes para maximizar tus posibles ganancias."
       />
       <div className="mt-8">
         <CombinationForm />

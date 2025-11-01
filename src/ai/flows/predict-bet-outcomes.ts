@@ -13,21 +13,21 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const PredictBetOutcomesInputSchema = z.object({
-  sport: z.string().describe('The sport to predict outcomes for (e.g., soccer, basketball).'),
-  league: z.string().describe('The league or competition (e.g., Premier League, NBA).'),
-  team1: z.string().describe('The first team in the matchup.'),
-  team2: z.string().describe('The second team in the matchup.'),
-  historicalData: z.string().optional().describe('Historical data for the teams (optional).'),
-  teamStatistics: z.string().optional().describe('Team statistics (optional).'),
-  realTimeInformation: z.string().optional().describe('Real-time information (optional).'),
+  sport: z.string().describe('El deporte para el que se predicen los resultados (por ejemplo, fútbol, baloncesto).'),
+  league: z.string().describe('La liga o competición (por ejemplo, Premier League, NBA).'),
+  team1: z.string().describe('El primer equipo del enfrentamiento.'),
+  team2: z.string().describe('El segundo equipo del enfrentamiento.'),
+  historicalData: z.string().optional().describe('Datos históricos de los equipos (opcional).'),
+  teamStatistics: z.string().optional().describe('Estadísticas de los equipos (opcional).'),
+  realTimeInformation: z.string().optional().describe('Información en tiempo real (opcional).'),
 });
 export type PredictBetOutcomesInput = z.infer<typeof PredictBetOutcomesInputSchema>;
 
 const PredictBetOutcomesOutputSchema = z.object({
-  predictedOutcome: z.string().describe('The predicted outcome of the sports event.'),
-  confidenceLevel: z.number().describe('A number between 0 and 1 indicating the confidence level in the prediction.'),
-  suggestedBets: z.array(z.string()).describe('An array of suggested bets based on the prediction.'),
-  rationale: z.string().describe('The detailed rationale behind the prediction, including factors considered.'),
+  predictedOutcome: z.string().describe('El resultado predicho del evento deportivo.'),
+  confidenceLevel: z.number().describe('Un número entre 0 y 1 que indica el nivel de confianza en la predicción.'),
+  suggestedBets: z.array(z.string()).describe('Un array de apuestas sugeridas basadas en la predicción.'),
+  rationale: z.string().describe('La justificación detallada de la predicción, incluyendo los factores considerados.'),
 });
 export type PredictBetOutcomesOutput = z.infer<typeof PredictBetOutcomesOutputSchema>;
 
@@ -39,22 +39,22 @@ const prompt = ai.definePrompt({
   name: 'predictBetOutcomesPrompt',
   input: {schema: PredictBetOutcomesInputSchema},
   output: {schema: PredictBetOutcomesOutputSchema},
-  prompt: `You are an AI assistant specializing in sports outcome predictions.
+  prompt: `Eres un asistente de IA especializado en predicciones de resultados deportivos en español.
 
-  Based on the provided information, predict the outcome of the sports event.
-  Provide a confidence level (0 to 1), suggested bets, and a detailed rationale.
+  Basándote en la información proporcionada, predice el resultado del evento deportivo.
+  Proporciona un nivel de confianza (de 0 a 1), apuestas sugeridas y una justificación detallada.
 
-  Sport: {{{sport}}}
-  League: {{{league}}}
-  Team 1: {{{team1}}}
-  Team 2: {{{team2}}}
-  Historical Data: {{{historicalData}}}
-  Team Statistics: {{{teamStatistics}}}
-  Real-time Information: {{{realTimeInformation}}}
+  Deporte: {{{sport}}}
+  Liga: {{{league}}}
+  Equipo 1: {{{team1}}}
+  Equipo 2: {{{team2}}}
+  Datos Históricos: {{{historicalData}}}
+  Estadísticas de Equipo: {{{teamStatistics}}}
+  Información en Tiempo Real: {{{realTimeInformation}}}
   
-  Consider all available information to make the most accurate prediction possible.
-  The suggested bets should be concrete and actionable.
-  The rationale should clearly explain the factors influencing the prediction.
+  Considera toda la información disponible para hacer la predicción más precisa posible.
+  Las apuestas sugeridas deben ser concretas y accionables.
+  La justificación debe explicar claramente los factores que influyen en la predicción.
   `,
 });
 

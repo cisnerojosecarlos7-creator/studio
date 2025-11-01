@@ -76,37 +76,37 @@ export default function DashboardPage() {
   return (
     <div className="container mx-auto px-4 py-8">
       <PageHeader
-        title="Welcome to BetWise AI"
-        description="Your intelligent assistant for smarter sports betting."
+        title="Bienvenido a BetWise AI"
+        description="Tu asistente inteligente para apuestas deportivas más astutas."
       />
 
       <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <StatCard
-          title="Profit / Loss"
-          value={new Intl.NumberFormat('en-US', {
+          title="Ganancias / Pérdidas"
+          value={new Intl.NumberFormat('es-ES', {
             style: 'currency',
-            currency: 'USD',
+            currency: 'EUR',
           }).format(totalProfit)}
           icon={Scale}
-          description="Total net profit from all settled bets"
+          description="Beneficio neto total de todas las apuestas resueltas"
         />
         <StatCard
-          title="Win Rate"
+          title="Tasa de Victorias"
           value={`${winRate.toFixed(1)}%`}
           icon={Percent}
-          description={`${stats.won} won / ${stats.lost} lost`}
+          description={`${stats.won} ganadas / ${stats.lost} perdidas`}
         />
         <StatCard
-          title="Total Bets Tracked"
+          title="Total de Apuestas Seguimiento"
           value={stats.totalBets}
           icon={Sigma}
-          description={`${stats.pending} bets are still pending`}
+          description={`${stats.pending} apuestas aún están pendientes`}
         />
       </div>
 
       <div className="mt-12">
         <h2 className="text-2xl font-bold tracking-tight text-foreground mb-4">
-          Get Started
+          Comenzar
         </h2>
         <div className="grid gap-4 md:grid-cols-2">
           <Card className="hover:bg-muted/50 transition-colors">
@@ -114,12 +114,12 @@ export default function DashboardPage() {
               <CardHeader className="p-0">
                 <div className="flex items-center gap-4">
                   <BrainCircuit className="h-8 w-8 text-primary" />
-                  <CardTitle>AI Predictions</CardTitle>
+                  <CardTitle>Predicciones de IA</CardTitle>
                 </div>
               </CardHeader>
               <CardContent className="p-0 pt-4">
                 <CardDescription>
-                  Get AI-powered outcome predictions for upcoming matches.
+                  Obtén predicciones de resultados para los próximos partidos con nuestra IA.
                 </CardDescription>
               </CardContent>
             </Link>
@@ -129,12 +129,12 @@ export default function DashboardPage() {
               <CardHeader className="p-0">
                 <div className="flex items-center gap-4">
                   <Combine className="h-8 w-8 text-primary" />
-                  <CardTitle>Bet Combinations</CardTitle>
+                  <CardTitle>Combinaciones de Apuestas</CardTitle>
                 </div>
               </CardHeader>
               <CardContent className="p-0 pt-4">
                 <CardDescription>
-                  Let our AI generate optimized bet combinations for you.
+                  Deja que nuestra IA genere combinaciones de apuestas optimizadas para ti.
                 </CardDescription>
               </CardContent>
             </Link>
