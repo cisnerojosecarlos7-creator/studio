@@ -4,7 +4,7 @@ import { PageHeader } from '@/components/layout/page-header';
 import { useTrackedBets } from '@/hooks/use-tracked-bets';
 import { BetTable } from './components/bet-table';
 import { AddBetDialog } from './components/add-bet-dialog';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Sigma, Percent, Scale } from 'lucide-react';
 
