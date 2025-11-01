@@ -44,12 +44,12 @@ const MatchOpportunitySchema = z.object({
   probability: z.number().min(0).max(1).describe('La probabilidad de que la apuesta se cumpla, entre 0 y 1.'),
 });
 
-export const FindBettingOpportunitiesInputSchema = z.object({
+const FindBettingOpportunitiesInputSchema = z.object({
   betType: z.string().describe('El tipo de apuesta a buscar. Por ejemplo: "más de 0.5 goles", "ambos equipos marcan".'),
 });
 export type FindBettingOpportunitiesInput = z.infer<typeof FindBettingOpportunitiesInputSchema>;
 
-export const FindBettingOpportunitiesOutputSchema = z.object({
+const FindBettingOpportunitiesOutputSchema = z.object({
   opportunities: z.array(MatchOpportunitySchema).describe('Una lista de partidos que cumplen con los criterios de la apuesta.'),
 });
 export type FindBettingOpportunitiesOutput = z.infer<typeof FindBettingOpportunitiesOutputSchema>;
