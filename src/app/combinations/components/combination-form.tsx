@@ -28,7 +28,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Checkbox } from '@/components/ui/checkbox';
 
 const combinationFormSchema = z.object({
-  betAmount: z.coerce.number().positive({ message: 'El importe de la apuesta debe ser positivo.' }),
+  betAmount: z.coerce.number().positive({ message: 'El importe de la apuesta debe ser positivo.' }).default(10),
   riskLevel: z.enum(['low', 'medium', 'high']),
 });
 
@@ -53,8 +53,6 @@ export function CombinationForm() {
   const [result, setResult] = useState<GenerateBetCombinationsOutput | null>(null);
   const { toast } = useToast();
 
-  const totalOdds = selectedBets.reduce((acc, bet) => acc * bet.odds, 1);
-
   const form = useForm<CombinationFormValues>({
     resolver: zodResolver(combinationFormSchema),
     defaultValues: {
@@ -62,6 +60,10 @@ export function CombinationForm() {
       riskLevel: 'medium',
     },
   });
+
+  const totalOdds = selectedBets.reduce((acc, bet) => acc * bet.odds, 1);
+  const betAmount = form.watch('betAmount');
+  const potentialReturn = totalOdds * (betAmount || 0);
 
   useEffect(() => {
     async function fetchMatchesAndSuggestions() {
@@ -79,24 +81,31 @@ export function CombinationForm() {
                     team1: team1,
                     team2: team2,
                 });
+                
                 const suggestions = prediction.suggestedBets.map(bet => {
-                    const [outcome, oddsStr] = bet.split('@');
-                    const odds = parseFloat(oddsStr) || 1.5 + Math.random(); // Fallback odds
-                    return { market: 'IA Sugerencia', outcome: outcome.trim(), odds };
+                    const parts = bet.split('@');
+                    const outcome = parts[0].trim();
+                    const odds = parts.length > 1 ? parseFloat(parts[1]) : 1.5 + Math.random(); // Fallback odds
+                    return { market: 'Sugerencia IA', outcome, odds };
                 });
 
                  // Add standard markets
-                suggestions.push({ market: 'Resultado', outcome: `Gana ${team1}`, odds: 1.8 + Math.random() });
-                suggestions.push({ market: 'Resultado', outcome: 'Empate', odds: 3.2 + Math.random() });
-                suggestions.push({ market: 'Resultado', outcome: `Gana ${team2}`, odds: 2.5 + Math.random() });
-                suggestions.push({ market: 'Goles', outcome: 'Más de 2.5', odds: 1.9 + Math.random() });
-                suggestions.push({ market: 'Goles', outcome: 'Menos de 2.5', odds: 1.7 + Math.random() });
+                suggestions.push({ market: 'Resultado Final', outcome: `Gana ${team1}`, odds: 1.8 + Math.random() });
+                suggestions.push({ market: 'Resultado Final', outcome: 'Empate', odds: 3.2 + Math.random() });
+                suggestions.push({ market: 'Resultado Final', outcome: `Gana ${team2}`, odds: 2.5 + Math.random() });
+                suggestions.push({ market: 'Total de Goles', outcome: 'Más de 2.5', odds: 1.9 + Math.random() });
+                suggestions.push({ market: 'Total de Goles', outcome: 'Menos de 2.5', odds: 1.7 + Math.random() });
 
 
                 return { ...match, suggestions: suggestions.slice(0, 5) }; // Limit suggestions
             } catch (e) {
                 console.error(`Failed to get prediction for ${match.teams}`, e);
-                return { ...match, suggestions: [] }; // Return match even if prediction fails
+                // Return match with some basic suggestions if prediction fails
+                return { ...match, suggestions: [
+                    { market: 'Resultado Final', outcome: `Gana ${team1}`, odds: 1.8 + Math.random() },
+                    { market: 'Resultado Final', outcome: `Gana ${team2}`, odds: 2.5 + Math.random() },
+                    { market: 'Total de Goles', outcome: 'Más de 2.5', odds: 1.9 + Math.random() },
+                ] };
             }
           })
         );
@@ -164,7 +173,7 @@ export function CombinationForm() {
         <Card>
           <CardHeader>
             <CardTitle>1. Selecciona Partidos y Apuestas</CardTitle>
-            <CardDescription>Elige los partidos y las apuestas que quieres combinar de la lista de hoy.</CardDescription>
+            <CardDescription>Elige los partidos y las apuestas que quieres combinar de la lista de hoy. La IA te sugerirá las mejores opciones.</CardDescription>
           </CardHeader>
           <CardContent>
             {isFetchingMatches ? (
@@ -183,7 +192,6 @@ export function CombinationForm() {
                     </AccordionTrigger>
                     <AccordionContent>
                       <div className="space-y-2 pt-2">
-                        <p className="text-xs font-semibold text-muted-foreground">Sugerencias de Apuestas de la IA:</p>
                         {match.suggestions.map((s, sIndex) => {
                             const isSelected = selectedBets.some(b => b.match === match.teams && b.outcome === s.outcome);
                             return (
@@ -194,7 +202,8 @@ export function CombinationForm() {
                                             checked={isSelected}
                                             onCheckedChange={(checked) => handleBetSelection(match.teams, s, !!checked)}
                                         />
-                                        <label htmlFor={`check-${index}-${sIndex}`} className="text-sm">
+                                        <label htmlFor={`check-${index}-${sIndex}`} className="text-sm cursor-pointer">
+                                            {s.market === 'Sugerencia IA' && <Wand2 className="inline-block h-4 w-4 mr-2 text-primary" />}
                                             <span className="font-medium">{s.outcome}</span>
                                             <span className="text-muted-foreground ml-2">({s.market})</span>
                                         </label>
@@ -242,15 +251,21 @@ export function CombinationForm() {
               )}
             
             <Separator />
-
-            <div className="space-y-4">
-                <div className="flex justify-between items-center font-bold">
-                    <span>Cuota Total:</span>
-                    <span className="font-mono text-lg">{totalOdds.toFixed(2)}</span>
-                </div>
-
-                <Form {...form}>
+            
+             <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                        <div className="space-y-4">
+                            <div className="grid grid-cols-2 gap-4">
+                                <div className="font-bold">
+                                    <p className="text-xs text-muted-foreground">Cuota Total</p>
+                                    <p className="font-mono text-lg">{totalOdds.toFixed(2)}</p>
+                                </div>
+                                <div className="font-bold">
+                                    <p className="text-xs text-muted-foreground">Ganancia Potencial</p>
+                                    <p className="font-mono text-lg text-green-600">{new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(potentialReturn)}</p>
+                                </div>
+                            </div>
+                        </div>
                         <div className="grid grid-cols-2 gap-4">
                              <FormField
                               control={form.control}
@@ -288,25 +303,24 @@ export function CombinationForm() {
                             />
                         </div>
                          <Button type="submit" disabled={isLoading || selectedBets.length < 2} className="w-full">
-                            {isLoading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Generando...</> : <><Wand2 className="mr-2 h-4 w-4" /> Generar Combinada IA</>}
+                            {isLoading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Optimizando...</> : <><Wand2 className="mr-2 h-4 w-4" /> Optimizar Combinada IA</>}
                         </Button>
                     </form>
                 </Form>
-            </div>
           </CardContent>
         </Card>
 
          {isLoading && (
               <div className="flex flex-col items-center justify-center space-y-4 p-8 text-center">
                 <Loader2 className="h-10 w-10 animate-spin text-primary" />
-                <p className="font-semibold">Optimizando tu combinada...</p>
+                <p className="font-semibold">La IA está optimizando tu combinada...</p>
               </div>
         )}
 
         {result && !isLoading && (
              <Card>
                 <CardHeader>
-                    <CardTitle>3. Combinada Final IA</CardTitle>
+                    <CardTitle>3. Combinada Final Optimizada</CardTitle>
                     <CardDescription>{result.rationale}</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">

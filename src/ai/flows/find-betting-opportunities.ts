@@ -46,7 +46,7 @@ const MatchOpportunitySchema = z.object({
 });
 
 const FindBettingOpportunitiesInputSchema = z.object({
-  betType: z.string().describe('El tipo de apuesta a buscar. Por ejemplo: "más de 0.5 goles", "ambos equipos marcan".'),
+  betType: z.string().describe('El tipo de apuesta a buscar. Por ejemplo: "más de 0.5 goles", "ambos equipos marcan", o "Cualquier partido disponible hoy".'),
   minOdds: z.number().optional().describe('La cuota mínima deseada para las oportunidades de apuesta.'),
 });
 export type FindBettingOpportunitiesInput = z.infer<typeof FindBettingOpportunitiesInputSchema>;
@@ -54,7 +54,7 @@ export type FindBettingOpportunitiesInput = z.infer<typeof FindBettingOpportunit
 const FindBettingOpportunitiesOutputSchema = z.object({
   opportunities: z.array(MatchOpportunitySchema).describe('Una lista de partidos que cumplen con los criterios de la apuesta.'),
 });
-export type FindBettingOpportunitiesOutput = z_infer<typeof FindBettingOpportunitiesOutputSchema>;
+export type FindBettingOpportunitiesOutput = z.infer<typeof FindBettingOpportunitiesOutputSchema>;
 
 export async function findBettingOpportunities(
   input: FindBettingOpportunitiesInput
@@ -71,10 +71,11 @@ const prompt = ai.definePrompt({
 
   1.  Primero, utiliza la herramienta 'getTodaysMatches' para obtener la lista de partidos que se juegan exclusivamente hoy. No consideres partidos de días pasados ni futuros.
   2.  Para cada partido de hoy, analiza la probabilidad de que se cumpla el siguiente tipo de apuesta: '{{{betType}}}'. Basa tu análisis en un conocimiento profundo de datos históricos, estadísticas de equipos y noticias recientes, como si hubieras consultado fuentes expertas como SofaScore, 1Football y otros sitios de análisis estadístico. Simula este conocimiento para generar cuotas y probabilidades realistas.
-  3.  Devuelve una lista de todos los partidos donde la probabilidad de que se cumpla la apuesta sea SUPERIOR AL 70% (mayor que 0.7).
-  4.  {{#if minOdds}}Adicionalmente, de esa lista, filtra y devuelve solo los partidos cuya cuota para la apuesta '{{{betType}}}' sea IGUAL O SUPERIOR a {{{minOdds}}}.{{/if}}
-  5.  Si no encuentras ningún partido que cumpla todos los criterios, devuelve una lista vacía en el campo 'opportunities'.
-  6.  Asegúrate de incluir la liga, los equipos, el estado del partido, la probabilidad calculada y la cuota simulada para cada oportunidad.
+  3.  Si 'betType' es 'Cualquier partido disponible hoy', devuelve todos los partidos del día con una probabilidad genérica alta (ej. 0.8) y una cuota base.
+  4.  De lo contrario, devuelve una lista de todos los partidos donde la probabilidad de que se cumpla la apuesta sea SUPERIOR AL 70% (mayor que 0.7).
+  5.  {{#if minOdds}}Adicionalmente, de esa lista, filtra y devuelve solo los partidos cuya cuota para la apuesta '{{{betType}}}' sea IGUAL O SUPERIOR a {{{minOdds}}}.{{/if}}
+  6.  Si no encuentras ningún partido que cumpla todos los criterios, devuelve una lista vacía en el campo 'opportunities'.
+  7.  Asegúrate de incluir la liga, los equipos, el estado del partido, la probabilidad calculada y la cuota simulada para cada oportunidad.
 `,
 });
 
@@ -89,11 +90,12 @@ const findBettingOpportunitiesFlow = ai.defineFlow(
     if (!output) {
       return { opportunities: [] };
     }
+    
     // Simulate some odds for the example, as the tool doesn't provide them.
     // In a real app, the AI would generate this based on its knowledge.
     const opportunitiesWithOdds = output.opportunities.map(op => ({
       ...op,
-      odds: op.odds || (1 / op.probability) * 0.85 // Simulate a realistic odd
+      odds: op.odds || (1 / op.probability) * 0.9 // Simulate a realistic odd
     }));
     
     // Filter again locally to be certain about minOdds constraint

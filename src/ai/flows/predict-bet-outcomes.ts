@@ -26,7 +26,7 @@ export type PredictBetOutcomesInput = z.infer<typeof PredictBetOutcomesInputSche
 const PredictBetOutcomesOutputSchema = z.object({
   predictedOutcome: z.string().describe('El resultado predicho del evento deportivo.'),
   confidenceLevel: z.number().describe('Un número entre 0 y 1 que indica el nivel de confianza en la predicción.'),
-  suggestedBets: z.array(z.string()).describe('Un array de apuestas sugeridas basadas en la predicción.'),
+  suggestedBets: z.array(z.string()).describe('Un array de apuestas sugeridas con su cuota, formato "Apuesta @ Cuota". Por ejemplo: "Gana Real Madrid @ 1.85".'),
   rationale: z.string().describe('La justificación detallada de la predicción, incluyendo los factores considerados.'),
 });
 export type PredictBetOutcomesOutput = z.infer<typeof PredictBetOutcomesOutputSchema>;
@@ -53,7 +53,7 @@ const prompt = ai.definePrompt({
   Información en Tiempo Real: {{{realTimeInformation}}}
   
   Considera toda la información disponible para hacer la predicción más precisa posible.
-  Las apuestas sugeridas deben ser concretas y accionables.
+  Las apuestas sugeridas deben ser concretas y accionables. MUY IMPORTANTE: Cada apuesta sugerida debe incluir su cuota simulada en el formato "Descripción de la apuesta @ Cuota", por ejemplo: "Gana ${input.team1} @ 1.85".
   La justificación debe explicar claramente los factores que influyen en la predicción, citando tendencias, estadísticas clave (goles esperados, estado de forma, etc.) y enfrentamientos directos.
   `,
 });

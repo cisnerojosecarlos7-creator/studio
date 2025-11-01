@@ -6,7 +6,7 @@ export default function CombinationsPage() {
     <div className="container mx-auto px-4 py-8">
       <PageHeader
         title="Generador de Combinadas por IA"
-        description="Selecciona partidos, elige apuestas y deja que la IA optimice tu combinada."
+        description="Selecciona partidos, elige apuestas y mira cómo crecen tus ganancias potenciales. Luego, deja que la IA optimice tu boleto."
       />
       <div className="mt-8">
         <CombinationForm />
