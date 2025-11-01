@@ -69,15 +69,15 @@ const prompt = ai.definePrompt({
         - **Tu tarea es DEVOLVER UNA SELECCIÓN de las apuestas proporcionadas que se ajuste al perfil de riesgo. NO inventes nuevas apuestas.**
 
   3.  **Calcula los totales**:
-        - Calcula la `totalOdds` multiplicando las cuotas de las selecciones finales.
-        - Calcula el `expectedReturn` multiplicando `totalOdds` por `betAmount`.
+        - Calcula la 'totalOdds' multiplicando las cuotas de las selecciones finales.
+        - Calcula el 'expectedReturn' multiplicando 'totalOdds' por 'betAmount'.
 
   4.  **Genera la Salida**: Devuelve un objeto JSON con la siguiente estructura:
-        - `combinations`: Un array con las selecciones finales que forman la combinada.
-        - `totalOdds`: La cuota total calculada.
-        - `expectedReturn`: El retorno esperado calculado.
-        - `riskAssessment`: Una breve evaluación del riesgo (ej: "Riesgo moderado con buen potencial de retorno").
-        - `rationale`: Una justificación de por qué has elegido esa combinación específica en base al nivel de riesgo.
+        - 'combinations': Un array con las selecciones finales que forman la combinada.
+        - 'totalOdds': La cuota total calculada.
+        - 'expectedReturn': El retorno esperado calculado.
+        - 'riskAssessment': Una breve evaluación del riesgo (ej: "Riesgo moderado con buen potencial de retorno").
+        - 'rationale': Una justificación de por qué has elegido esa combinación específica en base al nivel de riesgo.
 `,
 });
 
