@@ -18,6 +18,7 @@ import {
   ListChecks,
   Star,
   User,
+  Sparkles,
 } from 'lucide-react';
 import { Logo } from '@/components/logo';
 
@@ -36,6 +37,11 @@ const links = [
     href: '/combinations',
     label: 'Combinaciones',
     icon: Combine,
+  },
+  {
+    href: '/opportunities',
+    label: 'Oportunidades',
+    icon: Sparkles,
   },
   {
     href: '/tracking',
